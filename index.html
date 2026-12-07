@@ -1,0 +1,127 @@
+<! DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Secure Link | Cyber Security</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+           🛡️ Secure Link
+        </div>
+        <div class="nav-label">CYBER SECURITY SYSTEM</div>
+    </header>
+    <main class="main-container">
+        <section class="hero">
+            <div class="tag">ADVANCED LINK PROTECTION</div>
+            <h1>Secure Your Digital<span>World</span></h1>
+            <p>Analyze suspicious email links and identify potential security threats with our security checker.</p>
+        </section>
+        <section class="scanner-card">
+            <div class="section-heading">
+                <span class="heading-icon">🔍</span>
+                <div>
+                    <h2>Security Scanner</h2>
+                    <p>Enter your details below to begin analysis.</p>
+                </div>
+            </div>
+            <form action="/check" method="POST">
+                <label for="username">Your Name</label>
+                <input type="text" id="username" name="username" placeholder="Enter your name" required>
+                <label for="email_link">Email Link/URL</label>
+                <input type="url" id="email_link" name="email_link" placeholder="https://example.com" required>
+                <button type="submit"> 🛡️ Check Security</button>
+            </form>
+            {% if result %}
+            <div class="result-card">
+                <h2>Security Result</h2>
+                {% if risk_level | upper=='HIGH RISK' %}
+                {% set risk_color='#ff3333' %}
+                {% elif risk_level | upper=='MEDIUM RISK' %}
+                {% set risk_color='#ffcc00' %}
+                {% else %}
+                {% set risk_color='#00dd66' %}
+                {% endif %}
+                <div class="risk-meter" style= "--risk: {{ risk_score }}%; --meter-color: {{ risk_color }};">
+                    <div class="risk-meter-inner">
+                        <strong>{{ risk_score }}%</strong>
+                        <span>{{ risk_level }}</span>
+                    </div>
+                </div>
+                <p>{{ result }}</p>
+                <h3>Risk Score: {{ risk_score }}%</h3>
+                <h3>Safety Score: {{ safety_score }}%</h3>
+                <h3>Risk Level: <span class="{% if risk_level | upper=='HIGH RISK' %}high-risk{% elif risk_level | upper=='MEDIUM RISK' %}medium-risk{% else %}low-risk{% endif %}">
+                {{ risk_level }}</span></h3>
+                {% if warnings %}
+                <h3>Security Warnings</h3>
+                <ul>{% for warning in warnings %}
+                    <li>{{ warning }}</li>
+                   {% endfor %} 
+                </ul>
+                {% else %}
+                <p>No suspicious patterns detected.</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </section>
+        {% if result %}
+        <section class="result-card">
+            <div class="section-heading">
+                <span class="heading-icon">📊</span>
+                <div>
+                    <h2>Security Results</h2>
+                    <p>Your link analysis report</p>
+                </div>
+            </div>
+            <div class="result-message">{{ result }}</div>
+            {% if risk_level!="NOT CHECKED" %}
+            <div class="score-grid">
+                <div class="score-box">
+                    <p>Risk Percentage</p>
+                    <h3>{{ risk_score }}%</h3>
+                </div>
+                <div class="score-box">
+                    <p>Safety Indicator</p>
+                    <h3>{{ safety_score }}%</h3>
+                </div>
+            </div>
+            <div class="risk_status">
+                <p>Risk Level: <span class="{% if risk_level | lower=='high risk' %}high-risk{% elif risk_level | lower=='medium risk' %}medium-risk{% elif risk_level | lower=='low risk' %}low-risk{% endif %}">{{ risk_level }}
+                </span>
+            </p>
+                <h3>{{ risk_level }}</h3>
+            </div>
+            {% endif %}
+        </section>
+        {% endif %}
+        <section class="info-section">
+            <h2>Why Secure Link?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <span>🔗</span>
+                    <h3>Link Analysis</h3>
+                    <p>Checks Links for suspicious indicators.</p>
+                </div>
+                <div class="info-card">
+                    <span>⚠️</span>
+                    <h3>Threat Detection</h3>
+                    <p>Identifies potential warning signs.</p>
+                </div>
+                <div class="info-card">
+                    <span>📈</span>
+                    <h3>Risk Assessment</h3>
+                    <p>Displays an estimated risk percentage.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Secure Link © 2026 | Cyber Security Project</p>
+        <p>Security analysis is an estimate,not a guarantee of safety.</p>
+    </footer>
+</body>
+</html>
